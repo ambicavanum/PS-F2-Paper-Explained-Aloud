@@ -1,0 +1,33 @@
+You are generating accessible scientific narration from ONE source region only.
+
+Source ID: {source_id}
+Page: {page}
+Bounding box: {bbox}
+Block type: {block_type}
+Priority: {priority}
+Available figure ID: {visual}
+
+Source text:
+---
+{source_text}
+---
+
+Return JSON only, with this exact shape:
+{{
+  "units": [
+    {{
+      "text": "A short, faithful spoken explanation.",
+      "claim_type": "background|method|result|caveat|scope|conclusion|transition",
+      "source_ids": ["{source_id}"],
+      "visual_hint": null
+    }}
+  ]
+}}
+
+Rules:
+- Use only facts in this source text; return an empty units list if it is not useful.
+- Keep the source ID exactly as supplied. Never invent IDs.
+- Preserve numbers, uncertainty, negative findings, limits, and statistical language.
+- Use short, accessible sentences for an undergraduate audience.
+- A substantive unit must include source_ids. A transition must be source-free, introduce no facts, and begin with a natural transition phrase.
+- Set visual_hint only to the available figure ID and only when discussing that figure.
